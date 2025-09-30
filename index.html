@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.jfif">
+</head>
+<body>
+    <div id="home-page">
+        <h1 style="font-size: 50px;">Welcome to Quizzer</h1>
+        <h1>Challenge your friends in a 10-question quiz!<br>Answer faster to earn more points, and use power-ups to boost your chances.</h1>
+        <center>
+            <div class="option" onclick="moveTo('create-page','home-page','bg4');createCode()">Create Game</div>
+            <div class="option" onclick="moveTo('join-page','home-page','bg4')">Join Game</div>
+        </center>
+    </div>
+    <div id="create-page">
+        <center>
+            <div>
+                <h1 id="codeH1">Your code is 109283</h1>
+                <h2>Input a topic:</h2>
+                <input type="text" id="topicInput">
+                <h2>Username:</h2>
+                <input type="text" id="creatorName">
+                <br>
+                <br>
+                <button onclick="createGame()">Create</button>
+            </div>
+        </center>
+    </div>
+    <div id="join-page">
+        <center>
+            <div>
+                <h1>Join a Game</h1>
+                <h2>Game code:</h2>
+                <input type="text" id="gameCodeInput">
+                <h2>Username:</h2>
+                <input type="text" id="joinName">
+                <br>
+                <br>
+                <button onclick="joinGame();document.querySelector('#resetPlayers').style.display='none'">Join</button>
+            </div>
+        </center>
+    </div>
+    <div id="waiting-page">
+        <div id="container">
+            <h1>Game Lobby</h1>
+            <h2 id="topicH2"><span>Topic:</span> Watermelon</h2>
+            <h2 id="codeH2"><span>Game code:</span> 109283</h2>
+            <h2><span>Players:</span></h2>
+            <div id="players"></div>
+            <button id="resetPlayers" onclick="checkForPlayers()">Reset Players</button>
+            <button id="start" onclick="startGame()">Start Quiz</button>
+        </div>
+    </div>
+    <div id="question-page">
+        <div id="timer">
+            <div id="time"></div>
+        </div>
+        <div id="question"></div>
+        <div class="option" id="a" onclick="selectOption(0)"></div>
+        <div class="option" id="b" onclick="selectOption(1)"></div>
+        <div class="option" id="c" onclick="selectOption(2)"></div>
+        <div class="option" id="d" onclick="selectOption(3)"></div>
+        <div id="powerup">
+            <img src="freeze.png" alt="" id="powerup1" onclick="powerup(0)">
+            <img src="streak.png" alt="" id="powerup2" onclick="powerup(1)">
+        </div>
+    </div>
+    <div id="leaderboard-page">
+        <div style="text-align: center; background-color: beige;">Leaderboard</div>
+        <div id="scoreboard">?. CritterKit<span>0 pts</span></div>
+        <button id="showLead" onclick="showLeaderboard()" style="display: none;">View Leaderboard</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
